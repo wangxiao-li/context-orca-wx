@@ -1,0 +1,6 @@
+{
+  "text": "What about last month?",
+  "context": "The user just viewed daily reading time for this month.",
+  "intent": "Show daily reading time for the previous month using the same measure.",
+  "boundary": "Read only. Leave the reading log unchanged."
+}

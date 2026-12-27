@@ -12,14 +12,96 @@ import sys
 REFS = Path(__file__).resolve().parents[1] / "references"
 
 
+LANGUAGES = ("zh", "ja", "en", "ru", "ko")
+
+# Stable CLI flags and machine-readable fields are shared across languages.
+# Each row follows LANGUAGES, with named slots for values supplied at runtime.
+TEXT = {
+    "about": (
+        "离线查看上下文预算、查找技能、核验规则回执。",
+        "オフラインでコンテキストの使用量を確認し、スキルを検索してルールの照合情報を検証します。",
+        __doc__,
+        "Локальная проверка объёма контекста, поиск навыков и сверка правил.",
+        "오프라인에서 컨텍스트 사용량을 확인하고 스킬을 검색하며 규칙을 대조합니다."),
+    "lang": ("帮助、提醒及示例的语言", "ヘルプ、通知、サンプルの言語",
+             "Language of help, reminders and examples", "Язык справки, напоминаний и примеров",
+             "도움말, 알림 및 예시 언어"),
+    "status": ("读取用量或一条会话的 JSONL 事件", "使用量または単一セッションの JSONL を読み込む",
+               "Read token counts or one JSONL stream", "Прочитать счётчики или JSONL одной сессии",
+               "토큰 수 또는 한 세션의 JSONL 읽기"),
+    "input": ("输入令牌数", "入力トークン数", "Input tokens", "Входные токены", "입력 토큰 수"),
+    "window": ("窗口容量", "ウィンドウサイズ", "Window size", "Размер окна", "컨텍스트 창 크기"),
+    "cached": ("已缓存输入量", "キャッシュ済みの入力", "Cached input tokens", "Кешированные токены", "캐시된 입력 토큰 수"),
+    "compactions": ("压缩次数", "圧縮回数", "Compaction count", "Число сжатий", "압축 횟수"),
+    "events": ("JSONL 文件路径，- 表示标准输入", "JSONL のパス。標準入力は -",
+               "JSONL path, or - for stdin", "Путь к JSONL или - для стандартного ввода", "JSONL 파일 경로, 표준 입력은 -"),
+    "tools": ("工具调用轮数", "ツールの使用ラウンド数", "Tool rounds", "Число раундов вызова инструментов", "도구 호출 라운드 수"),
+    "milestone": ("已到达阶段节点", "節目に到達", "Mark a milestone", "Контрольная точка этапа", "주요 단계 도달"),
+    "notify": ("按会话和窗口提醒一次", "セッションの各圧縮区間で一度だけ通知する",
+               "Remind once per session window", "Напомнить один раз для каждого окна сессии", "세션의 창마다 한 번 알림"),
+    "find": ("按关键词查找技能", "キーワードでスキルを検索する", "Find skills by keyword",
+             "Найти навыки по ключевым словам", "키워드로 스킬 찾기"),
+    "batch": ("批量检索，最多十项", "最大10件をまとめて検索する", "Search up to ten queries",
+              "Выполнить до десяти запросов", "한 번에 최대 10개 검색"),
+    "rules": ("列出规则或读取指定编号", "ルールの一覧または指定番号の本文を表示する",
+              "List rules or read selected IDs", "Показать список правил или текст по номерам", "규칙 목록 또는 지정 번호의 본문 보기"),
+    "snapshot": ("计算规则、目录及可选配置的指纹", "ルール、一覧、任意の設定のハッシュを取得する",
+                 "Fingerprint rules, catalog and optional config", "Рассчитать хеши правил, каталога и настроек", "규칙, 목록 및 선택한 설정의 해시 계산"),
+    "evidence": ("生成规则回执", "ルールの照合情報を生成する", "Create a rule receipt",
+                 "Создать данные для сверки правила", "규칙 검증 정보 생성"),
+    "verify": ("核验标准输入中的回执", "標準入力の照合情報を検証する", "Verify a receipt on stdin",
+               "Сверить данные из стандартного ввода", "표준 입력으로 받은 정보 검증"),
+    "reminder": (
+        "上下文已用 {pct}%。继续前请记录目标、证据、下一步、权限和限制。",
+        "コンテキスト使用率は {pct}% です。続行前に目的、根拠、次の手順、権限、制約を記録してください。",
+        "Context {pct}%. Record goal, evidence, next step, permissions and constraints before continuing.",
+        "Использовано {pct}% контекста. Перед продолжением запишите цель, подтверждения, следующий шаг, разрешения и ограничения.",
+        "컨텍스트를 {pct}% 사용했습니다. 계속하기 전에 목표, 근거, 다음 단계, 권한과 제약을 기록하세요."),
+    "catalog_empty": ("目录为空，需要 | 关键词 | skill-name |", "一覧が空です。| 検索語 | skill-name | の形式で指定してください",
+                      "empty catalog, expected | search terms | skill-name |", "Пустой каталог. Формат | слова | skill-name |",
+                      "목록이 비어 있습니다. | 검색어 | skill-name | 형식이 필요합니다"),
+    "duplicate": ("规则编号重复 {key}", "ルール番号 {key} が重複しています", "duplicate rule {key}",
+                  "Номер правила {key} повторяется", "규칙 번호 {key} 중복"),
+    "numbered": ("未找到编号规则，格式为 ### 1. 标题", "番号付きルールがありません。書式は ### 1. 見出し",
+                 "missing numbered rules, expected ### 1. Title", "Нет правил с номерами. Формат ### 1. Заголовок",
+                 "번호가 있는 규칙이 없습니다. 형식은 ### 1. 제목"),
+    "count": ("{field} 必须是大于等于 {minimum} 的整数", "{field} は {minimum} 以上の整数にしてください",
+              "{field} must be an integer >= {minimum}", "{field} должно быть целым числом не меньше {minimum}",
+              "{field} 값은 {minimum} 이상의 정수여야 합니다"),
+    "boolean": ("milestone 必须是布尔值", "milestone は真偽値で指定してください", "milestone must be boolean",
+                "Для milestone укажите логическое значение", "milestone은 불리언이어야 합니다"),
+    "cache_high": ("缓存量不能超过输入量", "キャッシュ量が入力量を超えています", "cached cannot exceed input",
+                   "Число кешированных токенов превышает число входных", "캐시된 토큰이 입력 토큰보다 많습니다"),
+    "json": ("第 {number} 行 JSON 无效", "{number} 行目の JSON が無効です", "invalid JSON on line {number}",
+             "Некорректный JSON в строке {number}", "{number}행의 JSON이 올바르지 않습니다"),
+    "event": ("第 {number} 行事件无效", "{number} 行目のイベントが無効です", "invalid event on line {number}",
+              "Некорректное событие в строке {number}", "{number}행의 이벤트가 올바르지 않습니다"),
+    "object": ("需要 JSON 对象", "JSON オブジェクトが必要です", "expected a JSON object",
+               "Ожидается объект JSON", "JSON 객체가 필요합니다"),
+    "state": ("状态目录必须在工作区内", "状態の保存先は作業ディレクトリ内に限定されます",
+              "state path must stay in the workspace", "Каталог состояния должен быть внутри рабочей папки",
+              "상태 경로는 작업 공간 안에 있어야 합니다"),
+    "mixed": ("事件和显式计数只能选一种", "イベントと直接指定のトークン数は併用できません",
+              "choose either events or explicit token counts", "Укажите события или счётчики по отдельности",
+              "이벤트와 직접 입력한 토큰 수 중 하나만 선택하세요"),
+    "many": ("最多十个查询", "検索は10件までです", "at most 10 queries", "Не более 10 запросов", "최대 10개까지 검색할 수 있습니다"),
+    "unknown": ("未知规则编号", "不明なルール番号です", "unknown rule", "Неизвестный номер правила", "알 수 없는 규칙 번호입니다"),
+}
+_language = LANGUAGES.index("en")
+
+
+def tr(message, **values):
+    return TEXT[message][_language].format(**values)
+
+
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
 def terms(text):
-    """English words and overlapping Han bigrams."""
-    for part in re.findall(r"[a-z0-9]+|[\u3400-\u9fff]+", text.lower()):
-        if part.isascii() or len(part) == 1:
+    """Index words in Latin, Cyrillic and Hangul, plus overlapping CJK bigrams."""
+    for part in re.findall(r"[\u3040-\u30ff\u3400-\u9fff]+|[^\W_]+", text.casefold()):
+        if len(part) < 2 or not "\u3040" <= part[0] <= "\u9fff":
             yield part
         else:
             yield from (part[i:i + 2] for i in range(len(part) - 1))
@@ -36,7 +118,7 @@ def catalog(path):
         label, skill = fields
         rows.append((label, skill, Counter(terms(f"{label} {skill}"))))
     if not rows:
-        raise ValueError("empty catalog, expected | search terms | skill-name |")
+        raise ValueError(tr("catalog_empty"))
     return rows
 
 
@@ -77,13 +159,13 @@ def sections(path):
             continue
         key, title = match.groups()
         if key in indexed:
-            raise ValueError(f"duplicate rule {key}")
+            raise ValueError(tr("duplicate", key=key))
         while not lines[end - 1].strip():
             end -= 1
         indexed[key] = {"rule": key, "title": title, "lines": [start + 1, end],
                         "body": "\n".join(lines[start:end])}
     if not indexed:
-        raise ValueError("missing numbered rules, expected ### 1. Title")
+        raise ValueError(tr("numbered"))
     return indexed
 
 
@@ -102,7 +184,7 @@ def verify(path, indexed, claim):
 
 def count(value, field, minimum=0):
     if type(value) is not int or value < minimum:
-        raise ValueError(f"{field} must be an integer >= {minimum}")
+        raise ValueError(tr("count", field=field, minimum=minimum))
     return value
 
 
@@ -111,14 +193,14 @@ def measure(used=None, window=None, cached=None, compactions=None, tools=0, mile
     if compactions is not None:
         count(compactions, "compactions")
     if type(milestone) is not bool:
-        raise ValueError("milestone must be boolean")
+        raise ValueError(tr("boolean"))
     if used is None and window is None and cached is None:
         band, pct, checkpoint = "unknown", None, None
     else:
         count(used, "input")
         count(window, "window", 1)
         if cached is not None and count(cached, "cached") > used:
-            raise ValueError("cached cannot exceed input")
+            raise ValueError(tr("cache_high"))
         pct = round(used * 100 / window, 2)
         checkpoint = used * 100 >= window * 60
         if used * 100 > window * 65:
@@ -144,9 +226,9 @@ def from_events(stream, tools, milestone):
         try:
             event = json.loads(line)
         except ValueError:
-            raise ValueError(f"invalid JSON on line {number}") from None
+            raise ValueError(tr("json", number=number)) from None
         if not isinstance(event, dict):
-            raise ValueError(f"invalid event on line {number}")
+            raise ValueError(tr("event", number=number))
         if event.get("type") == "compacted":
             index += 1
             sampled = hits = 0
@@ -176,7 +258,7 @@ def from_events(stream, tools, milestone):
 def notify(data):
     """Optional adapter for a host sending explicit counters on stdin."""
     if not isinstance(data, dict):
-        raise ValueError("expected a JSON object")
+        raise ValueError(tr("object"))
     session = data.get("session")
     if not isinstance(session, str) or not session.strip():
         return {}
@@ -189,36 +271,46 @@ def notify(data):
     markers = root / "notifications"
     for path in (root, markers):
         if path.resolve() != path or path.is_symlink():
-            raise ValueError("state path must stay in the workspace")
+            raise ValueError(tr("state"))
         path.mkdir(mode=0o700, exist_ok=True)
     name = digest(json.dumps([session, data["compactions"]]).encode())
     try:
         (markers / name).touch(mode=0o600, exist_ok=False)
     except FileExistsError:
         return {}
-    return {"systemMessage": f"Context {stats['input_pct']}%. Record goal, evidence, next step, "
-                             "permissions and constraints before continuing."}
+    return {"systemMessage": tr("reminder", pct=stats["input_pct"])}
 
 
 def parse_args():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--rules", type=Path, default=REFS / "rules.md")
-    parser.add_argument("--catalog", type=Path, default=REFS / "catalog.md")
+    global _language
+    language = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
+    language.add_argument("--lang", choices=LANGUAGES)
+    selected, _ = language.parse_known_args()
+    # Unflagged calls retain the original English CLI and Chinese sample files.
+    _language = LANGUAGES.index(selected.lang or "en")
+    suffix = "" if selected.lang in (None, "zh") else "." + selected.lang
+    parser = argparse.ArgumentParser(description=tr("about"), allow_abbrev=False)
+    parser.add_argument("--lang", choices=LANGUAGES, help=tr("lang"))
+    parser.add_argument("--rules", type=Path, default=REFS / f"rules{suffix}.md")
+    parser.add_argument("--catalog", type=Path, default=REFS / f"catalog{suffix}.md")
     commands = parser.add_subparsers(dest="command", required=True)
-    status = commands.add_parser("status", help="Read explicit token counts or a single JSONL stream")
+
+    def command(name):
+        return commands.add_parser(name, description=tr(name), help=tr(name))
+
+    status = command("status")
     for flag in ("input", "window", "cached", "compactions"):
-        status.add_argument("--" + flag, type=int)
-    status.add_argument("--events", type=Path, help="Path to JSONL, or - for stdin")
-    status.add_argument("--tools", type=int, default=0)
-    status.add_argument("--milestone", action="store_true")
-    commands.add_parser("notify", help="Read explicit session counters from stdin")
-    commands.add_parser("find").add_argument("query")
-    commands.add_parser("batch").add_argument("queries", nargs="+")
-    commands.add_parser("rules").add_argument("ids", nargs="*")
-    commands.add_parser("snapshot", help="Fingerprint rules and catalog, plus optional config").add_argument(
-        "--config", type=Path)
-    commands.add_parser("evidence").add_argument("id")
-    commands.add_parser("verify", help="Verify a rule receipt on stdin")
+        status.add_argument("--" + flag, type=int, help=tr(flag))
+    status.add_argument("--events", type=Path, help=tr("events"))
+    status.add_argument("--tools", type=int, default=0, help=tr("tools"))
+    status.add_argument("--milestone", action="store_true", help=tr("milestone"))
+    command("notify")
+    command("find").add_argument("query")
+    command("batch").add_argument("queries", nargs="+")
+    command("rules").add_argument("ids", nargs="*")
+    command("snapshot").add_argument("--config", type=Path)
+    command("evidence").add_argument("id")
+    command("verify")
     return parser.parse_args()
 
 
@@ -229,7 +321,7 @@ def run(args):
         if args.events is None:
             return measure(*values, args.tools, args.milestone)
         if any(v is not None for v in values):
-            raise ValueError("choose either events or explicit token counts")
+            raise ValueError(tr("mixed"))
         if str(args.events) == "-":
             return from_events(sys.stdin.buffer, args.tools, args.milestone)
         with args.events.open("rb") as stream:
@@ -240,7 +332,7 @@ def run(args):
         return find(catalog(args.catalog), args.query)
     if op == "batch":
         if len(args.queries) > 10:
-            raise ValueError("at most 10 queries")
+            raise ValueError(tr("many"))
         rows = catalog(args.catalog)
         return [find(rows, query, 1) for query in args.queries]
     indexed = sections(args.rules)
@@ -260,11 +352,13 @@ def run(args):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
     try:
         output = run(parse_args())
         sys.stdout.buffer.write((json.dumps(output, ensure_ascii=False) + "\n").encode())
         if output == {"valid": False}:
             sys.exit(1)
     except (KeyError, OSError, ValueError, OverflowError) as exc:
-        message = "unknown rule" if isinstance(exc, KeyError) else str(exc)
+        message = tr("unknown") if isinstance(exc, KeyError) else str(exc)
         sys.exit(f"budget: {message}")

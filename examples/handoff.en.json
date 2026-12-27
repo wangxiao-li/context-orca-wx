@@ -1,0 +1,7 @@
+{
+  "task": "Add a date filter to the sample command.",
+  "done": "Verified one-day queries and empty results. Test logs are available locally.",
+  "next": "Test a date range spanning two months, then review the help text.",
+  "risks": "All data is synthetic. Time zone changes remain untested.",
+  "open": ["Decide whether to include the last day of a date range."]
+}

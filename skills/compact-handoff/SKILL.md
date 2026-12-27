@@ -5,13 +5,15 @@ description: "在对话压缩、上下文紧张或用户要求交接、续接任
 
 # 按角色交接
 
+**简体中文** · [日本語](SKILL.ja.md) · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md)
+
 在目标项目根目录运行 [handoff.py](scripts/handoff.py)，按实际安装位置调整脚本路径。使用 Python 3.10 或更高版本，输入输出采用 UTF-8。以下示例假设脚本位于仓库默认位置。
 
 ## 先读当前记录
 
 ```sh
-python skills/compact-handoff/scripts/handoff.py status --role dev
-python skills/compact-handoff/scripts/handoff.py status --role dev --compactions 1 --threshold 1
+python skills/compact-handoff/scripts/handoff.py --lang zh status --role dev
+python skills/compact-handoff/scripts/handoff.py --lang zh status --role dev --compactions 1 --threshold 1
 ```
 
 - 选用同一角色的固定代号，如 `dev` 或 `reviewer`。用小写英文字母开头，可含数字、下划线和连字符，最多 48 个字符。
@@ -27,8 +29,8 @@ python skills/compact-handoff/scripts/handoff.py status --role dev --compactions
 ```
 
 ```sh
-python skills/compact-handoff/scripts/handoff.py save --role dev --expect absent
-python skills/compact-handoff/scripts/handoff.py save --role dev --expect absent --write
+python skills/compact-handoff/scripts/handoff.py --lang zh save --role dev --expect absent
+python skills/compact-handoff/scripts/handoff.py --lang zh save --role dev --expect absent --write
 ```
 
 1. 两次命令均从标准输入接收同一份 JSON。将 `absent` 换成最初读取的 `sha256`。第一条仅预览，核对事实、范围和待办后，允许落盘时才使用第二条。

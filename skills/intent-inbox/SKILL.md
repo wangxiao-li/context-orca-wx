@@ -5,6 +5,8 @@ description: "在用户明确要求开启或停止口语收集、签收某句原
 
 # 意图收件箱
 
+**简体中文** · [日本語](SKILL.ja.md) · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md)
+
 仅在用户指定的可信工作区根目录运行 [inbox.py](scripts/inbox.py)。脚本不监听会话。按工作区和会话隔离，默认关闭。用宿主提供的当前会话非秘密标识作为 `--session`，仅允许字母数字开头和后续字母数字、点、下划线、冒号或短横线，共 1–128 个 ASCII 字符。跨宿主时加区分前缀。无可靠标识时暂停采集，不复用演示值。
 
 ## 用户控制
@@ -18,9 +20,9 @@ description: "在用户明确要求开启或停止口语收集、签收某句原
 下例在仓库根目录运行。安装到其他位置后替换脚本路径，保持工作目录不变。示例使用虚构会话，实际操作替换 `demo`、编号和版本号。
 
 ```sh
-python skills/intent-inbox/scripts/inbox.py --session demo status
-python skills/intent-inbox/scripts/inbox.py --session demo start
-python skills/intent-inbox/scripts/inbox.py --session demo capture
+python skills/intent-inbox/scripts/inbox.py --lang zh --session demo status
+python skills/intent-inbox/scripts/inbox.py --lang zh --session demo start
+python skills/intent-inbox/scripts/inbox.py --lang zh --session demo capture
 ```
 
 给 `capture` 或 `single` 通过标准输入传入一个 UTF-8 JSON 对象并结束输入，最多 64 KiB。使用序列化工具传值，勿将用户原话拼进命令行或脚本。必填 `text` 和 `intent`，其余字段可省略，所有值为字符串。

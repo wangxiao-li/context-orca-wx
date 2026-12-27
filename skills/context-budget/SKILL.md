@@ -5,18 +5,20 @@ description: "检查长对话的上下文用量、缓存样本与阶段检查点
 
 # 上下文预算
 
+**简体中文** · [日本語](SKILL.ja.md) · [English](SKILL.en.md) · [Русский](SKILL.ru.md) · [한국어](SKILL.ko.md)
+
 从目标项目根目录运行，用本技能目录内的 `scripts/budget.py`。下文用 `budget.py` 代指脚本实际路径。只处理用户指定的本地数据和当前会话的计数。
 
 ## 判断是否需要交接
 
-- 有可靠计数时运行 `python budget.py status --input 48000 --window 100000 --tools 9`。可补充 `--cached`、`--compactions`、`--milestone`。无计数就保留未知，不用字符数推断。
+- 有可靠计数时运行 `python budget.py --lang zh status --input 48000 --window 100000 --tools 9`。可补充 `--cached`、`--compactions`、`--milestone`。无计数就保留未知，不用字符数推断。
 - 仅在明确指定单会话事件时使用 `status --events FILE` 或 `status --events -`。只看当前压缩窗口最近一次有效输入量，可能滞后。缓存比例按有缓存计数的样本加权，重复样本也会计入，不用于计费。
 - 低于 40% 且少于 12 轮工具为绿。40% 至 65%、达到 12 轮或里程碑为黄，收敛读取并准备交接。达到 60% 时用几句话列出目标、已证实结果、下一步、未决权限和限制。超过 65% 或持续重复试错时优先交接。按项目实际约定调整行动。
 - 只在宿主已配置检查点提醒时使用 `notify`。它会写本地去重标记。缺少可信的会话标识或压缩次数时，直接使用只读的 `status`。不自动压缩、切换模型或启动会话。
 
 ## 精简检索
 
-入口不明时用 `python budget.py find "压缩交接"`，最多三个候选。独立问题可用 `batch "缓存" "口语收集"`，至多十个查询，各取一项。根据候选核实技能是否已安装，未命中时检查目录。
+入口不明时用 `python budget.py --lang zh find "压缩交接"`，最多三个候选。独立问题可用 `batch "缓存" "口语收集"`，至多十个查询，各取一项。根据候选核实技能是否已安装，未命中时检查目录。
 
 默认使用[演示目录](references/catalog.md)和[示例规则](references/rules.md)。项目有自己的文件时在子命令前加 `--rules PATH` 和 `--catalog PATH`。示例不具备项目授权效力。
 

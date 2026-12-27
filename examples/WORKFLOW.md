@@ -1,5 +1,7 @@
 # 把上下文管理放进项目
 
+**简体中文** · [日本語](WORKFLOW.ja.md) · [English](WORKFLOW.en.md) · [Русский](WORKFLOW.ru.md) · [한국어](WORKFLOW.ko.md)
+
 以下内容可以摘录到项目的协作说明中。把角色、脚本路径和阈值替换为项目自己的约定。保留已有协作说明，先在测试目录里跑通。
 
 ## 分层读取
@@ -28,11 +30,11 @@
 
 复制一份[规则示例](../skills/context-budget/references/rules.md)，为每条规则写一个三级标题，例如 `### 1. 读取范围` 或 `### 2.A 复核`。正文到下一个一至三级标题结束。每个编号只出现一次。文件用 UTF-8。回执的段落摘要按 LF 换行计算，省略结尾空行。核验时需要使用相同的文件名与内容。
 
-[技能目录](../skills/context-budget/references/catalog.md)每行两列，左侧填场景和关键词，右侧填小写英文、数字及短横线组成的技能名。英文按词、汉字按相邻两字检索。短查询可以补充近义词。
+[技能目录](../skills/context-budget/references/catalog.md)每行两列，左侧填场景和关键词，右侧填小写英文、数字及短横线组成的技能名。英文、俄文和韩文按词检索，中文和日文按相邻两字检索。短查询可以补充近义词。
 
 ```sh
-python skills/context-budget/scripts/budget.py --rules my-rules.md rules 1 2.A
-python skills/context-budget/scripts/budget.py --catalog my-catalog.md find "日期筛选"
+python skills/context-budget/scripts/budget.py --lang zh --rules my-rules.md rules 1 2.A
+python skills/context-budget/scripts/budget.py --lang zh --catalog my-catalog.md find "日期筛选"
 ```
 
 ## 接入计数事件
