@@ -1,0 +1,19 @@
+# Private runtime state and local inputs
+.context-relay/
+*.jsonl
+.env
+.env.*
+*.log
+*.local.json
+*.local.md
+*.bak-*
+*.修改记录.md
+
+# Python and editors
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.idea/
+.vscode/
+.DS_Store
