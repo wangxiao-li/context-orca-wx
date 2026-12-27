@@ -1,8 +1,17 @@
-# Context Relay
+# context-wx
 
 Keep long coding sessions small and leave enough evidence for the next session to resume. Three standalone Python CLIs with Chinese `SKILL.md` instructions. Python 3.10+, standard library only.
 
 [中文](README.md) · [Integration notes in Chinese](examples/WORKFLOW.md) · [MIT](LICENSE)
+
+## Get the project
+
+```sh
+git clone https://github.com/wangxiao-li/context-wx.git
+cd context-wx
+```
+
+For an existing clone, run `git remote set-url origin https://github.com/wangxiao-li/context-wx.git` in that directory. The state directory remains `.context-relay/` so existing handoffs and intent records stay accessible.
 
 ## Try it without writing state
 

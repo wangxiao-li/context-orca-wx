@@ -1,4 +1,4 @@
-# Context Relay
+# context-wx
 
 让下一次对话能从已验证的进度继续。三个可以单独使用的 Python 脚本，配有面向 AI 编程助手的中文技能说明。
 
@@ -9,6 +9,15 @@
 | 上下文快满了，哪些规则需要重读？ | [context-budget](skills/context-budget/SKILL.md) | 用量、检查点、技能检索和可核对的规则原文位置 |
 | 换了会话，怎么知道做到哪一步？ | [compact-handoff](skills/compact-handoff/SKILL.md) | 按角色保存的四项交接、未办事项和历史版本 |
 | 用户说“那上个月呢”，怎样记录真实意图？ | [intent-inbox](skills/intent-inbox/SKILL.md) | 默认关闭的本地收件箱，可更正、排除并按确认用途导出 |
+
+## 获取项目
+
+```sh
+git clone https://github.com/wangxiao-li/context-wx.git
+cd context-wx
+```
+
+如果你已克隆旧仓库，在原目录运行 `git remote set-url origin https://github.com/wangxiao-li/context-wx.git` 即可。为兼容已有交接和意图记录，运行数据目录仍为 `.context-relay/`。
 
 ## 一分钟试用
 
