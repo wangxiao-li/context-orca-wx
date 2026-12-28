@@ -2,15 +2,16 @@
 
 [简体中文](README.md) · [日本語](README.ja.md) · **English** · [Русский](README.ru.md) · [한국어](README.ko.md)
 
-Resume a long coding task from the last verified result. Three standalone Python tools help you track context usage, hand work to the next session and review what a user meant.
+Resume a long coding task from the last verified result. Four standalone Python tools help you track context usage, hand work to the next session, review user intent and coordinate agents against a shared deadline.
 
-[Integration guide](examples/WORKFLOW.en.md) · [MIT license](LICENSE)
+[Integration guide](examples/WORKFLOW.en.md) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE)
 
 | Question | Skill | Result |
 | --- | --- | --- |
 | Which instructions should I reread as the context window fills? | [context-budget](skills/context-budget/SKILL.en.md) | Usage, checkpoints, skill lookup and verifiable rule references |
 | Where did the previous session stop? | [compact-handoff](skills/compact-handoff/SKILL.en.md) | A four-part note per role, unresolved items and revision history |
 | What did “What about last month?” mean? | [intent-inbox](skills/intent-inbox/SKILL.en.md) | An opt-in inbox for corrections, exclusions and purpose-specific exports |
+| How can the next agent keep the same deadline? | [swarm-it](skills/swarm-it/SKILL.en.md) | Share a time window and request the highest reasoning level supported by each model |
 
 ## Get the project
 
@@ -69,7 +70,7 @@ Only record samples when explicitly requested. The script accepts individual sub
 
 - Run a script by its full path from the target project root. The current working directory determines where state is stored.
 - Choose `--lang en` immediately after the script name for English help, reminders, sample rules and skill catalog. Command names and JSON keys stay the same in every language.
-- For an assistant that reads `SKILL.md`, export three installable skills in English to a new directory. Copy the skill folders you want to your assistant's skill directory, preserving their contents and checking for name conflicts first.
+- For an assistant that reads `SKILL.md`, export four installable skills in English to a new directory. Copy the skill folders you want to your assistant's skill directory, preserving their contents and checking for name conflicts first.
 
 ```sh
 python tools/export_skills.py --lang en --out ./my-skills

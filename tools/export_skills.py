@@ -1,4 +1,4 @@
-"""Export only the files needed to run three skills in a new directory."""
+"""Export only the files needed to run four skills in a new directory."""
 
 import argparse
 from pathlib import Path
@@ -9,15 +9,16 @@ SCRIPTS = {
     "context-budget": "budget.py",
     "compact-handoff": "handoff.py",
     "intent-inbox": "inbox.py",
+    "swarm-it": "swarm.py",
 }
 LABELS = {
-    "zh": ("导出三个技能", "技能语言", "新建的输出目录", "目录已存在，请选择新路径"),
-    "ja": ("3つのスキルを書き出す", "スキルの言語", "新しい出力先", "出力先が既に存在します。別のパスを選んでください"),
-    "en": ("Export three skills", "Language of skill instructions", "New output directory",
+    "zh": ("导出四个技能", "技能语言", "新建的输出目录", "目录已存在，请选择新路径"),
+    "ja": ("4つのスキルを書き出す", "スキルの言語", "新しい出力先", "出力先が既に存在します。別のパスを選んでください"),
+    "en": ("Export four skills", "Language of skill instructions", "New output directory",
            "Destination already exists. Choose a new path"),
-    "ru": ("Экспорт трёх навыков", "Язык инструкций", "Новая папка для экспорта",
+    "ru": ("Экспорт четырёх навыков", "Язык инструкций", "Новая папка для экспорта",
            "Папка уже существует. Выберите другой путь"),
-    "ko": ("스킬 세 개 내보내기", "스킬 언어", "새 출력 디렉터리", "이미 있는 경로입니다. 새 경로를 선택하세요"),
+    "ko": ("스킬 네 개 내보내기", "스킬 언어", "새 출력 디렉터리", "이미 있는 경로입니다. 새 경로를 선택하세요"),
 }
 
 

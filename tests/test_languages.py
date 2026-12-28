@@ -15,6 +15,7 @@ SCRIPTS = {
     "context-budget": "budget.py",
     "compact-handoff": "handoff.py",
     "intent-inbox": "inbox.py",
+    "swarm-it": "swarm.py",
 }
 QUERIES = {
     "zh": ["上下文预算", "压缩交接", "意图签收"],
@@ -81,7 +82,7 @@ class Languages(unittest.TestCase):
                 out = self.work / ("bundle-" + lang)
                 self.call(EXPORT, lang, "--out", str(out))
                 self.assertEqual(set(p.name for p in out.iterdir()), set(SCRIPTS))
-                self.assertEqual(len([f for f in out.rglob("*") if f.is_file()]), 19)
+                self.assertEqual(len([f for f in out.rglob("*") if f.is_file()]), 22)
                 scripts = []
                 for skill, name in SCRIPTS.items():
                     base = out / skill
@@ -96,8 +97,9 @@ class Languages(unittest.TestCase):
                     self.localized(self.call(script, lang, "--help"), lang)
                     scripts.append(script)
 
-                budget, handoff, inbox = scripts
-                results = json.loads(self.call(budget, lang, "batch", *queries))
+                budget, handoff, inbox, swarm = scripts
+                self.assertEqual(json.loads(self.call(swarm, lang, "status"))["state"], "off")
+                results = json.loads(self.call(budget, lang, "batch", *queries, "swarm it"))
                 self.assertEqual([r[0]["skill"] if r else None for r in results], list(SCRIPTS))
                 section = json.loads(self.call(budget, lang, "rules", "2.A"))[0]
                 self.localized(section["body"], lang)
@@ -117,7 +119,7 @@ class Languages(unittest.TestCase):
                     self.assertEqual(card["sample"][key], value)
 
     def test_localized_errors_and_notifications(self):
-        budget, handoff, inbox = [ROOT / "skills" / k / "scripts" / v for k, v in SCRIPTS.items()]
+        budget, handoff, inbox, _ = [ROOT / "skills" / k / "scripts" / v for k, v in SCRIPTS.items()]
         for lang in QUERIES:
             with self.subTest(lang=lang):
                 self.localized(self.call(budget, lang, "rules", "404", code=1), lang)

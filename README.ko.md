@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [日本語](README.ja.md) · [English](README.en.md) · [Русский](README.ru.md) · **한국어**
 
-새 대화에서도 검증을 마친 지점부터 작업을 이어 가세요. 독립적으로 실행할 수 있는 Python 스크립트 세 개와 AI 코딩 도우미용 스킬 안내를 제공합니다.
+새 대화에서도 검증을 마친 지점부터 작업을 이어 가세요. 독립적으로 실행할 수 있는 Python 스크립트 네 개와 AI 코딩 도우미용 스킬 안내를 제공합니다.
 
 [프로젝트 적용 안내](examples/WORKFLOW.ko.md) · [MIT](LICENSE)
 
@@ -11,6 +11,7 @@
 | 컨텍스트가 거의 찼을 때 어떤 규칙을 다시 읽어야 할까요? | [context-budget](skills/context-budget/SKILL.ko.md) | 사용량, 체크포인트, 스킬 검색과 규칙 원문 위치 |
 | 새 세션에서 이전 작업의 진척도를 어떻게 확인할까요? | [compact-handoff](skills/compact-handoff/SKILL.ko.md) | 역할별 인수인계 네 항목, 미해결 과제와 버전 이력 |
 | “그럼 지난달은요?”라는 질문의 의도를 어떻게 기록할까요? | [intent-inbox](skills/intent-inbox/SKILL.ko.md) | 기본적으로 꺼져 있는 로컬 수집함에서 해석 수정, 항목 제외와 승인된 용도별 내보내기 |
+| 인계 후에도 종료 시각을 유지하려면? | [swarm-it](skills/swarm-it/SKILL.ko.md) | 협업 시간을 공유하고 모델별로 지원되는 최고 추론 수준 요청 |
 
 ## 저장소 받기
 
@@ -68,7 +69,7 @@ Get-Content -Raw -Encoding UTF8 examples/handoff.ko.json | python skills/compact
 ## 프로젝트에 적용하기
 
 - 명령줄에서만 사용한다면 대상 프로젝트의 루트에서 스크립트의 전체 경로로 실행하세요. 현재 디렉터리가 데이터 저장의 기준이 됩니다.
-- `python tools/export_skills.py --lang ko --out ./my-skills`를 실행하면 새 디렉터리에 설치 가능한 한국어 스킬 세 개가 생성됩니다. 기존에 같은 이름의 스킬이 있는지 확인한 뒤 원하는 폴더를 통째로 `SKILL.md`를 지원하는 도우미의 스킬 디렉터리에 복사하세요.
+- `python tools/export_skills.py --lang ko --out ./my-skills`를 실행하면 새 디렉터리에 설치 가능한 한국어 스킬 네 개가 생성됩니다. 기존에 같은 이름의 스킬이 있는지 확인한 뒤 원하는 폴더를 통째로 `SKILL.md`를 지원하는 도우미의 스킬 디렉터리에 복사하세요.
 - `--lang ko`는 한국어 도움말, 안내 메시지, 예제 규칙과 스킬 목록을 선택합니다. 명령 옵션과 JSON 키는 그대로 유지됩니다.
 - [프로젝트 적용 안내](examples/WORKFLOW.ko.md)에서 단계별 읽기, 사용량 이벤트 형식과 목록 관리 방법을 확인하세요. 호스트 어댑터 없이도 수치를 직접 전달할 수 있습니다. 자동으로 대화 로그를 찾거나 세션을 시작하거나 도우미 설정을 변경하지 않습니다.
 

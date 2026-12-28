@@ -5,3 +5,4 @@
 | бюджет контекста окно токены расход кэш кеш контрольная точка проверка правил сверка источников context tokens cache evidence | context-budget |
 | передача задачи смена сессии продолжение работы сжатие контекста роли архив открытые вопросы compaction resume handoff | compact-handoff |
 | намерение пользователя сбор фраз уточнение смысла подтверждение примеров экспорт выборки intent review dataset | intent-inbox |
+| Совместная работа с ограничением по времени swarm it parallel delegation | swarm-it |

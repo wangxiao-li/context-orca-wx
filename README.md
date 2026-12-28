@@ -2,15 +2,16 @@
 
 **简体中文** · [日本語](README.ja.md) · [English](README.en.md) · [Русский](README.ru.md) · [한국어](README.ko.md)
 
-让下一次对话能从已验证的进度继续。三个可以单独使用的 Python 脚本，配有简体中文、日语、英语、俄语和韩语的技能说明。
+让下一次对话能从已验证的进度继续。四个可以单独使用的 Python 脚本，配有简体中文、日语、英语、俄语和韩语的技能说明。
 
-[项目接入指南](examples/WORKFLOW.md) · [MIT](LICENSE)
+[项目接入指南](examples/WORKFLOW.md) · [MIT](LICENSE) · [发布记录](CHANGELOG.md)
 
 | 遇到的问题 | 用哪个技能 | 得到什么 |
 | --- | --- | --- |
 | 上下文快满了，哪些规则需要重读？ | [context-budget](skills/context-budget/SKILL.md) | 用量、检查点、技能检索和可核对的规则原文位置 |
 | 换了会话，怎么知道做到哪一步？ | [compact-handoff](skills/compact-handoff/SKILL.md) | 按角色保存的四项交接、未办事项和历史版本 |
 | 用户说“那上个月呢”，怎样记录真实意图？ | [intent-inbox](skills/intent-inbox/SKILL.md) | 默认关闭的本地收件箱，可更正、排除并按确认用途导出 |
+| 如何让接手的智能体沿用同一截止时间？ | [swarm-it](skills/swarm-it/SKILL.md) | 共享协作时段，按当前模型和宿主能力请求最高可用推理档 |
 
 ## 获取项目
 
@@ -67,15 +68,15 @@ Get-Content -Raw -Encoding UTF8 examples/handoff.json | python skills/compact-ha
 
 ## 选择技能语言
 
-把下面的 `zh` 换成目标语言代码，就能导出三个可独立安装的技能。目标目录必须是新目录。每个技能目录都有所选语言的 `SKILL.md` 和必要脚本。预算技能还包含五种语言的规则与检索目录。
+把下面的 `zh` 换成目标语言代码，就能导出四个可独立安装的技能。目标目录必须是新目录。每个技能目录都有所选语言的 `SKILL.md` 和必要脚本。预算技能还包含五种语言的规则与检索目录。
 
 | 语言 | 代码 | 技能说明 | 接入指南 |
 | --- | --- | --- | --- |
-| 简体中文 | `zh` | [预算](skills/context-budget/SKILL.md) · [交接](skills/compact-handoff/SKILL.md) · [意图](skills/intent-inbox/SKILL.md) | [指南](examples/WORKFLOW.md) |
-| 日本語 | `ja` | [予算](skills/context-budget/SKILL.ja.md) · [引き継ぎ](skills/compact-handoff/SKILL.ja.md) · [意図](skills/intent-inbox/SKILL.ja.md) | [ガイド](examples/WORKFLOW.ja.md) |
-| English | `en` | [Budget](skills/context-budget/SKILL.en.md) · [Handoff](skills/compact-handoff/SKILL.en.md) · [Intent](skills/intent-inbox/SKILL.en.md) | [Guide](examples/WORKFLOW.en.md) |
-| Русский | `ru` | [Контекст](skills/context-budget/SKILL.ru.md) · [Передача](skills/compact-handoff/SKILL.ru.md) · [Намерения](skills/intent-inbox/SKILL.ru.md) | [Руководство](examples/WORKFLOW.ru.md) |
-| 한국어 | `ko` | [예산](skills/context-budget/SKILL.ko.md) · [인수인계](skills/compact-handoff/SKILL.ko.md) · [의도](skills/intent-inbox/SKILL.ko.md) | [가이드](examples/WORKFLOW.ko.md) |
+| 简体中文 | `zh` | [预算](skills/context-budget/SKILL.md) · [交接](skills/compact-handoff/SKILL.md) · [意图](skills/intent-inbox/SKILL.md) · [限时并行协作](skills/swarm-it/SKILL.md) | [指南](examples/WORKFLOW.md) |
+| 日本語 | `ja` | [予算](skills/context-budget/SKILL.ja.md) · [引き継ぎ](skills/compact-handoff/SKILL.ja.md) · [意図](skills/intent-inbox/SKILL.ja.md) · [時間を指定した並行作業](skills/swarm-it/SKILL.ja.md) | [ガイド](examples/WORKFLOW.ja.md) |
+| English | `en` | [Budget](skills/context-budget/SKILL.en.md) · [Handoff](skills/compact-handoff/SKILL.en.md) · [Intent](skills/intent-inbox/SKILL.en.md) · [Timed parallel work](skills/swarm-it/SKILL.en.md) | [Guide](examples/WORKFLOW.en.md) |
+| Русский | `ru` | [Контекст](skills/context-budget/SKILL.ru.md) · [Передача](skills/compact-handoff/SKILL.ru.md) · [Намерения](skills/intent-inbox/SKILL.ru.md) · [Совместная работа с ограничением по времени](skills/swarm-it/SKILL.ru.md) | [Руководство](examples/WORKFLOW.ru.md) |
+| 한국어 | `ko` | [예산](skills/context-budget/SKILL.ko.md) · [인수인계](skills/compact-handoff/SKILL.ko.md) · [의도](skills/intent-inbox/SKILL.ko.md) · [시간을 지정한 병렬 협업](skills/swarm-it/SKILL.ko.md) | [가이드](examples/WORKFLOW.ko.md) |
 
 ```sh
 python tools/export_skills.py --lang zh --out ./my-skills

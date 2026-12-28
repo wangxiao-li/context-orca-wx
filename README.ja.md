@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · **日本語** · [English](README.en.md) · [Русский](README.ru.md) · [한국어](README.ko.md)
 
-長い作業でも、確認できたところから次の会話で再開できます。単独で使える 3 つの Python スクリプトと、コーディング支援 AI 向けのスキル定義を収録しています。
+長い作業でも、確認できたところから次の会話で再開できます。単独で使える 4 つの Python スクリプトと、コーディング支援 AI 向けのスキル定義を収録しています。
 
 [導入ガイド](examples/WORKFLOW.ja.md) · [MIT ライセンス](LICENSE)
 
@@ -11,6 +11,7 @@
 | コンテキストの残りが少ない。どの規則を読み直せばいい？ | [context-budget](skills/context-budget/SKILL.ja.md) | 使用率の確認、チェックポイントの通知、スキルの検索、規則の原文と位置の照合 |
 | セッションを切り替えた。どこまで終わった？ | [compact-handoff](skills/compact-handoff/SKILL.ja.md) | 役割ごとの引き継ぎメモ、継続課題、過去の版の管理 |
 | 「じゃあ、先月は？」という発話の意図を残したい | [intent-inbox](skills/intent-inbox/SKILL.ja.md) | 初期状態では収集を停止。個別の訂正、除外、承認された用途別の書き出しに対応 |
+| 引き継ぎ後も同じ期限を守るには？ | [swarm-it](skills/swarm-it/SKILL.ja.md) | 作業時間を共有し、モデルごとに利用可能な最高の推論強度を要求 |
 
 ## 入手方法
 
@@ -71,7 +72,7 @@ Get-Content -Raw -Encoding UTF8 examples/handoff.ja.json | python skills/compact
 
 コマンドラインだけで使う場合は、対象プロジェクトのルートからフルパスでスクリプトを実行します。データは作業ディレクトリごとに管理されます。
 
-`SKILL.md` に対応するアシスタント向けに、日本語版の 3 つのスキルを新しいディレクトリに書き出せます。
+`SKILL.md` に対応するアシスタント向けに、日本語版の 4 つのスキルを新しいディレクトリに書き出せます。
 
 ```sh
 python tools/export_skills.py --lang ja --out ./my-skills
